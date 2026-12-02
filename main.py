@@ -1,60 +1,67 @@
-
 from funciones import *
 
-lista_bd = []
-materias = []
+
+nombre = input("Ingrese el nombre: ")
+
+edad = int(input("Ingrese la edad: "))
+
+while edad < 17:
+    print("Error: la edad debe ser mayor o igual a 17")
+    edad = int(input("Ingrese la edad nuevamente: "))
+
+carrera = input("Ingrese la carrera: ")
+anio_ingreso = int(input("Ingrese el año de ingreso: "))
+promedio = float(input("Ingrese el promedio general: "))
+
+estudiante = Estudiante(nombre, edad, carrera, promedio)
+
+registro = Registro()
+universidad = Universidad(registro)
+
+universidad.registrar(estudiante)
 
 while True:
-    def menu():
-        print("1. Crear estudiante")
-        print("2. Listar estudiante")
-        print("3. Ingresar una nota")
-        print("4. Calcular el promedio individual")
-        print("5. Agregar una materia a estudiante")
-        print("6. Mostrar las materias cursadas de estudiante")
+    print("1. Registrar estudiante")
+    print("2. Consultar información")
+    print("3. Actualizar promedio")
+    print("4. Cambiar carrera")
+    print("5. Salir")
 
-    op = int(input("Ingrese una opción: "))
+    opcion = input("Seleccione una opción: ")
 
-    if op == 1:
-        legajo = len(lista_bd) + 10000
-        nombre = input("Ingrese el nombre del estudiante: ")
-        curso = input("Ingrese el curso del estudiante: ")
+    if opcion == "1":
+        nombre = input("Ingrese el nombre: ")
 
-        estudiante = crear_estudiante(legajo, nombre, curso)
+        edad = int(input("Ingrese la edad: "))
 
-        lista_bd.append(estudiante.copy())
+        while edad < 17:
+            print("Edad inválida")
+            edad = int(input("Ingrese la edad nuevamente: "))
 
-    elif op == 2:
-        listar_estudiantes(lista_bd)
+        carrera = input("Ingrese la carrera: ")
+        anio_ingreso = int(input("Ingrese el año de ingreso: "))
+        promedio = float(input("Ingrese el promedio: "))
 
-    elif op == 3:
-        listar_nombres(lista_bd)
+        estudiante = Estudiante(
+            nombre, edad, carrera, promedio
+        )
 
-        id = int(input("Ingrese el ID correspondiente: "))
-        nota = int(input("Ingrese la nota: "))
+        universidad.registrar(estudiante)
 
-        lista_bd[id]["notas"].append(nota)
+    elif opcion == "2":
+        universidad.consultar()
 
-    elif op == 4:
-        listar_nombres(lista_bd)
+    elif opcion == "3":
+        promedio = float(input("Ingrese el nuevo promedio: "))
+        universidad.actualizar(promedio)
 
-        id = int(input("Ingrese el ID correspondiente: "))
+    elif opcion == "4":
+        carrera = input("Ingrese la nueva carrera: ")
+        universidad.cambiar(carrera)
 
-        promedio = Caalcular_Promedio(lista_bd[id]["notas"])
+    elif opcion == "5":
+        print("Gracias por utilizar el sistema")
+        break
 
-        print("El promedio es:", promedio)
-
-    elif op == 5:
-        listar_nombres(lista_bd)
-
-        id = int(input("Ingrese el ID correspondiente: "))
-        mat = input("Ingrese la materia: ")
-
-        lista_bd[id]["materias"].append(mat)
-
-    elif op == 6:
-        listar_nombres(lista_bd)
-
-        id = int(input("Ingrese el ID correspondiente: "))
-
-        materias(lista_bd[id]["materias"])
+    else:
+        print("Opción inválida")

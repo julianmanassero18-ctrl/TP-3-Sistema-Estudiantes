@@ -1,68 +1,69 @@
-def crear_estudiante(legajo, nombre, curso):
-    estudiante = {
-        "legajo": legajo,
-        "nombre": nombre,
-        "curso": curso,
-        "notas": [],
-        "materias": []
-    }
+class Estudiante:
+    def __init__(self, nombre, edad, carrera, año_ingreso, promedio):
+        self.nombre = nombre
+        self.edad = edad
+        self.carrera = carrera
+        self.anio_ingreso = año_ingreso
+        self.promedio = promedio
 
-    mostra_diccionario(estudiante)
-    return estudiante
+    def mostrar_info(self):
+        print("Nombre:", self.nombre)
+        print("Edad:", self.edad)
+        print("Carrera:", self.carrera)
+        print("Año de ingreso:", self.año_ingreso)
+        print("Promedio general:", self.promedio)
 
-
-def mostra_diccionario(estudiante: dict):
-    print("Legajo:", estudiante["legajo"])
-    print("Nombre:", estudiante["nombre"])
-    print("Curso:", estudiante["curso"])
-
-    if len(estudiante["notas"]) == 0:
-        print("No hay notas cargadas")
-    else:
-        print("Notas:")
-        for ele in estudiante["notas"]:
-            print("-", ele)
+    def getNombre(self):
+        return self.nombre
 
 
-def listar_estudiantes(lista: list):
-    if len(lista) == 0:
-        print("No hay estudiantes")
-    else:
-        con = 0
+class Registro:
+    def __init__(self):
+        self.nombre = ""
+        self.edad = 0
+        self.carrera = ""
+        self.año_ingreso = 0
+        self.promedio = 0
 
-        for ele in lista:
-            print("ID:", con)
-            con += 1
-            mostra_diccionario(ele)
+    def registrar_estudiante(self, estudiante):
+        self.nombre = estudiante.nombre
+        self.edad = estudiante.edad
+        self.carrera = estudiante.carrera
+        self.año_ingreso = estudiante.año_ingreso
+        self.promedio = estudiante.promedio
+        print("Estudiante registrado correctamente")
 
+    def consultar_estudiante(self):
+        print("Nombre:", self.nombre)
+        print("Edad:", self.edad)
+        print("Carrera:", self.carrera)
+        print("Año de ingreso:", self.año_ingreso)
+        print("Promedio general:", self.promedio)
 
-def listar_nombres(lista: list):
-    if len(lista) == 0:
-        print("No hay estudiantes")
-    else:
-        con = 0
+    def actualizar_promedio(self, nuevo_promedio):
+        if 0 <= nuevo_promedio <= 10:
+            self.promedio = nuevo_promedio
+            print("Promedio actualizado correctamente")
+        else:
+            print("Error: promedio inválido")
 
-        for ele in lista:
-            print("ID:", con, "Nombre:", ele["nombre"])
-            con += 1
-
-
-def Caalcular_Promedio(lista_notas: list):
-    sum = 0
-    con = 0
-
-    if len(lista_notas) > 0:
-        for ele in lista_notas:
-            sum += ele
-            con += 1
-
-        pro = sum / con
-        return pro
-    else:
-        print("No hay notas")
-        return 0
+    def cambiar_carrera(self, nueva_carrera):
+        self.carrera = nueva_carrera
+        print("Carrera cambiada correctamente")
 
 
-def materias(lista_bd: list, materias):
-    for ele in materias:
-        print(ele)
+class Universidad:
+    def __init__(self, registro):
+        self.registro = registro
+
+    def registrar(self, estudiante):
+        self.registro.registrar_estudiante(estudiante)
+
+    def consultar(self):
+        self.registro.consultar_estudiante()
+
+    def actualizar(self, promedio):
+        self.registro.actualizar_promedio(promedio)
+
+    def cambiar(self, carrera):
+        self.registro.cambiar_carrera(carrera)
